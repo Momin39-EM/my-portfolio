@@ -58,7 +58,7 @@ export default function Contact() {
           <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
           <button
             disabled={status.kind === "sending"}
-            className="w-full rounded-lg bg-gradient-to-r from-accent to-accent-2 px-5 py-3 font-medium text-ink-950 transition hover:brightness-110 disabled:opacity-60"
+            className="btn-brand w-full px-5 py-3 disabled:opacity-60"
           >
             {status.kind === "sending" ? "Sending…" : "Send message"}
           </button>

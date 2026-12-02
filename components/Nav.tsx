@@ -14,7 +14,7 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-ink-950/75 backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a href="#top" className="flex items-center gap-2 font-semibold text-white">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-sm text-ink-950">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-brand-from to-brand-to text-sm text-white">
             {initials}
           </span>
           <span className="hidden sm:inline">{profile.name}</span>

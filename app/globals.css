@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
+/* Palette: deep navy base, blue→indigo brand, amber for highlights. */
 @theme {
-  --color-ink-950: #070b16;
-  --color-ink-900: #0b1224;
-  --color-ink-800: #121b33;
-  --color-ink-700: #1d2847;
-  --color-accent: #2dd4bf;
-  --color-accent-2: #38bdf8;
-  --color-gold: #f5c56b;
+  --color-ink-950: #060b18;
+  --color-ink-900: #0b1326;
+  --color-ink-800: #111c36;
+  --color-ink-700: #1b2950;
+  --color-accent: #60a5fa;
+  --color-brand-from: #2563eb;
+  --color-brand-to: #6366f1;
+  --color-gold: #fbbf24;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
@@ -24,21 +26,25 @@ body {
 
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(148 163 184 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  background: linear-gradient(90deg, #60a5fa, #818cf8 55%, #a78bfa);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.btn-brand {
+  @apply rounded-lg bg-gradient-to-r from-brand-from to-brand-to font-medium text-white shadow-lg shadow-brand-from/25 transition hover:brightness-115;
+}
+
 .card {
-  @apply rounded-2xl border border-white/8 bg-ink-900/70 backdrop-blur-sm transition;
+  @apply rounded-2xl border border-white/8 bg-ink-900/80 backdrop-blur-sm transition;
 }
 .card:hover {
   @apply border-accent/30;
