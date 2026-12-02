@@ -1,0 +1,135 @@
+{
+  "name": "Md. Emnul Momin",
+  "role": "Junior Machine Learning Engineer",
+  "tagline": "I build production-scale backends and AI systems with Python, FastAPI and LLMs.",
+  "summary": "Junior Machine Learning Engineer with experience building production-scale systems in Python and FastAPI. I design robust database architectures, build distributed microservices and tune systems under load. I integrate AI/ML components (LLMs, RAG, NLP) into real applications, across both traditional ML and generative AI, and I work closely with product and engineering teams to ship.",
+  "location": "Dhaka, Bangladesh",
+  "email": "emonmomin13950@gmail.com",
+  "links": {
+    "github": "https://github.com/Momin39-EM",
+    "linkedin": "https://linkedin.com/in/md-emnul-momin",
+    "kaggle": "https://kaggle.com/mdemnulmomin"
+  },
+  "stats": [
+    { "value": "13.5% → <1.7%", "label": "Error rate under concurrent load" },
+    { "value": "1,200+", "label": "Users on a national platform" },
+    { "value": "95%", "label": "Bangla hate-speech accuracy" },
+    { "value": "IEEE", "label": "Published at NCIM 2025" }
+  ],
+  "experience": [
+    {
+      "company": "TechOptions",
+      "location": "Dhaka",
+      "role": "Junior Machine Learning (ML) Engineer",
+      "period": "Jul 2026 – Present",
+      "points": [
+        "Building scalable backend services for an LMS platform and owning the full development of the Training Management System (TMS) service.",
+        "Built an AI-powered fact-checking tool that identifies false claims and AI-generated imagery.",
+        "Implemented RBAC, resolved critical database migration issues, and optimized authentication and inter-service communication across a distributed microservices system.",
+        "Contributed to schema design, database architecture, authentication, filtering and business logic."
+      ]
+    },
+    {
+      "company": "Enhancing Digital Government and Economy (EDGE) Program",
+      "note": "World Bank-funded",
+      "location": "Dhaka",
+      "role": "Programmer",
+      "period": "Nov 2025 – Jun 2026",
+      "points": [
+        "Built backend services for the Cyber Incident Reporting System (CIRS), a national platform for the National Cyber Security Agency (NCSA).",
+        "Developed a bilingual (Bangla–English) RAG chatbot with hybrid retrieval, cross-encoder reranking and citation-preserving Markdown answers.",
+        "Owned the core services and implemented the full report lifecycle: creation, automated officer assignment, resolution, rejection, feedback and cross-agency escalation.",
+        "Cut request error rates under concurrent load from 13.5% to under 1.7% by removing a three-deep synchronous auth dependency, fixing blocking DB calls on async paths and right-sizing connection pools.",
+        "Prepared the platform for launch: scaled auth services behind nginx, tuned upstream failover and rate limiting, and right-sized PostgreSQL, Redis and container resources."
+      ]
+    },
+    {
+      "company": "TechOptions",
+      "location": "Dhaka",
+      "role": "Machine Learning (ML) Engineer Trainee",
+      "period": "Oct 2025 – Nov 2025",
+      "points": [
+        "Developed scalable APIs with Python, FastAPI and PostgreSQL in a microservices architecture.",
+        "Worked with cross-functional teams and clients on requirements, SRS documentation and system architecture specifications."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Cyber Incident Reporting System (CIRS)",
+      "kind": "National reporting platform",
+      "period": "Nov 2025 – Jun 2026",
+      "featured": true,
+      "description": "A national platform where citizens report cyber threats and incidents with supporting evidence. Serves 1,200+ users, including government ICT officers, agencies and public complainants.",
+      "tags": ["Python", "FastAPI", "PostgreSQL", "Redis", "MinIO", "Nginx", "Docker", "Microservices"],
+      "url": null
+    },
+    {
+      "title": "YouTube RAG Multilingual Q&A",
+      "kind": "RAG",
+      "period": "2025",
+      "description": "Extracts YouTube transcripts, translates them into the user's language and answers questions over them with a FAISS + Groq RAG chain, behind a Streamlit chat UI with persistent history.",
+      "tags": ["LangChain", "Groq", "FAISS", "Hugging Face", "Streamlit"],
+      "url": "https://github.com/Momin39-EM"
+    },
+    {
+      "title": "Daraz Product Recommender Chatbot",
+      "kind": "RAG",
+      "period": "2025",
+      "description": "Personalized product recommendations using LangChain, Astra DB vector search, Hugging Face embeddings and Groq, with context-aware chat memory in a Flask app.",
+      "tags": ["LangChain", "Astra DB", "Groq", "Flask"],
+      "url": "https://github.com/Momin39-EM"
+    },
+    {
+      "title": "Bangla Hate Speech Detection",
+      "kind": "NLP · Published",
+      "period": "2025",
+      "description": "Classical ML reached 91% accuracy; CNN, LSTM and Bi-LSTM models with fastText embeddings pushed it to 95%. LIME used for explainability.",
+      "tags": ["TensorFlow", "Scikit-learn", "NLTK", "LIME"],
+      "url": "https://github.com/Momin39-EM"
+    },
+    {
+      "title": "Airbnb Price Prediction",
+      "kind": "Data science",
+      "period": "2025",
+      "description": "EDA, IQR outlier removal and normalization, then ANN and classical ML models evaluated with confusion matrices and AUC-ROC.",
+      "tags": ["Pandas", "Scikit-learn", "Keras", "Seaborn"],
+      "url": "https://github.com/Momin39-EM"
+    }
+  ],
+  "skills": [
+    { "group": "Backend", "items": ["Python", "FastAPI", "C", "REST APIs", "Microservices", "RBAC"] },
+    { "group": "Data & Infra", "items": ["PostgreSQL", "MySQL", "Redis", "MinIO", "Nginx", "Docker", "Git"] },
+    { "group": "AI / LLM", "items": ["LangChain", "LangGraph", "Groq", "RAG", "Hugging Face", "Transformers"] },
+    { "group": "ML / DL", "items": ["PyTorch", "TensorFlow", "Scikit-learn", "Pandas", "NumPy", "MLflow"] },
+    { "group": "NLP", "items": ["NLTK", "spaCy", "Tokenization", "Lemmatization", "fastText"] },
+    { "group": "Frontend", "items": ["Next.js", "React", "TypeScript", "Tailwind CSS"] }
+  ],
+  "publication": {
+    "title": "Enhancing Hate Speech Detection in Bengali Language Using Machine Learning and Deep Learning Algorithms",
+    "authors": "M. E. Momin and H. Sarker",
+    "venue": "2nd International Conference on Next-Generation Computing, IoT and Machine Learning (NCIM 2025), Gazipur, Bangladesh",
+    "year": "2025",
+    "doi": "10.1109/NCIM65934.2025.11159937"
+  },
+  "education": [
+    {
+      "school": "BRAC University",
+      "degree": "M.Sc. in Computer Science & Engineering",
+      "period": "2026 – Present",
+      "detail": null
+    },
+    {
+      "school": "Rajshahi University of Engineering & Technology (RUET)",
+      "degree": "B.Sc. in Electronics & Telecommunication Engineering",
+      "period": "2020 – 2025",
+      "detail": "CGPA 3.32"
+    },
+    {
+      "school": "Notre Dame College, Dhaka",
+      "degree": "Higher Secondary Certificate",
+      "period": "2017 – 2019",
+      "detail": "GPA 5.00"
+    }
+  ]
+}
