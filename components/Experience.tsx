@@ -1,35 +1,113 @@
 import { profile } from "@/lib/profile";
 import Section from "./Section";
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function fmt(ym: string) {
+  const [y, m] = ym.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+}
+
+// Inclusive month count, e.g. Oct–Nov = 2 mos.
+function duration(start: string, end: string | null) {
+  const [sy, sm] = start.split("-").map(Number);
+  const now = new Date();
+  const [ey, em] = end ? end.split("-").map(Number) : [now.getFullYear(), now.getMonth() + 1];
+  const total = (ey - sy) * 12 + (em - sm) + 1;
+  const y = Math.floor(total / 12);
+  const m = total % 12;
+  return [y && `${y} yr${y > 1 ? "s" : ""}`, m && `${m} mo${m > 1 ? "s" : ""}`].filter(Boolean).join(" ");
+}
+
+// Renders **bold** markers from profile.json as emphasized text.
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+        part.startsWith("**") ? (
+          <strong key={i} className="font-semibold text-white">
+            {part.slice(2, -2)}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 export default function Experience() {
   return (
     <Section id="experience" eyebrow="01 · Experience" title="Where I've worked">
-      <ol className="relative space-y-10 border-l border-white/10 pl-8">
-        {profile.experience.map((job) => (
-          <li key={job.role + job.period} className="relative">
-            <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-ink-950" />
-            <div className="card p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-semibold text-white">
-                  {job.role} <span className="text-accent">@ {job.company}</span>
-                </h3>
-                <span className="font-mono text-sm text-slate-500">{job.period}</span>
+      <ol className="space-y-6">
+        {profile.experience.map((job) => {
+          const current = job.end === null;
+          return (
+            <li key={job.role + job.start} className="grid gap-4 md:grid-cols-[180px_1fr] md:gap-8">
+              {/* Date rail */}
+              <div className="md:pt-6 md:text-right">
+                <p className="font-mono text-sm text-slate-300">
+                  {fmt(job.start)} – {job.end ? fmt(job.end) : "Present"}
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  {duration(job.start, job.end)} · {job.type}
+                </p>
               </div>
-              <p className="mt-1 text-sm text-slate-500">
-                {job.location}
-                {"note" in job && job.note ? ` · ${job.note}` : ""}
-              </p>
-              <ul className="mt-4 space-y-2 text-slate-300">
-                {job.points.map((p) => (
-                  <li key={p} className="flex gap-3">
-                    <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                    <span className="leading-relaxed">{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
+
+              <article
+                className={`card relative overflow-hidden p-6 sm:p-7 ${current ? "border-accent/30" : ""}`}
+              >
+                {current && (
+                  <span className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand-from to-brand-to" />
+                )}
+
+                <header className="flex items-start gap-4">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-ink-800 font-semibold text-accent">
+                    {job.logo}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-lg font-semibold text-white">{job.role}</h3>
+                      {current && (
+                        <span className="rounded-full bg-emerald-400/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+                          Current
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-slate-300">{job.company}</p>
+                    <p className="text-sm text-slate-500">
+                      {job.location}
+                      {"note" in job && job.note ? ` · ${job.note}` : ""}
+                    </p>
+                  </div>
+                </header>
+
+                <p className="mt-5 leading-relaxed text-slate-300">{job.summary}</p>
+
+                <ul className="mt-4 space-y-2.5 text-slate-400">
+                  {job.highlights.map((h) => (
+                    <li key={h} className="flex gap-3">
+                      <svg viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-accent" fill="currentColor" aria-hidden>
+                        <path d="M7.6 14.6 3.5 10.5l1.4-1.4 2.7 2.7 7.5-7.5 1.4 1.4z" />
+                      </svg>
+                      <span className="leading-relaxed">
+                        <Rich text={h} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-white/5 pt-4">
+                  {job.stack.map((t) => (
+                    <span key={t} className="rounded-md bg-accent/10 px-2.5 py-1 font-mono text-xs text-accent">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            </li>
+          );
+        })}
       </ol>
     </Section>
   );
