@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
         source: "/api/py/:path*",
         destination:
           process.env.NODE_ENV === "development"
-            ? "http://127.0.0.1:8000/api/py/:path*"
+            ? `${process.env.API_DEV_URL ?? "http://127.0.0.1:8000"}/api/py/:path*`
             : "/api/",
       },
     ];
