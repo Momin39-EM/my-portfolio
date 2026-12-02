@@ -3,13 +3,14 @@
 Personal portfolio: **Next.js 15 (App Router, Tailwind v4)** frontend and a **FastAPI** backend in one repo, deployed as one Vercel project.
 
 ```
-app/, components/   Next.js UI (statically rendered)
-api/index.py        FastAPI app → Vercel Python function, served at /api/py/*
-content/profile.json  Single source of truth for all résumé content
-public/             Static files (add resume.pdf and profile photo here)
+app/                 Next.js pages and global styles (palette lives in app/globals.css)
+components/          Page sections: Hero, Portrait, Experience, Projects, Skills, Credentials, Contact
+api/index.py         FastAPI app → Vercel Python function, served at /api/py/*
+content/profile.json Single source of truth for all résumé content
+public/              resume.pdf, profile.png (background-removed portrait), topo.svg (portrait card background)
 ```
 
-`next.config.ts` rewrites `/api/py/*` to uvicorn on `:8000` in development and to the Python function on Vercel.
+`next.config.ts` rewrites `/api/py/*` to the local FastAPI server in development and to the Python function on Vercel.
 
 ## API
 
@@ -18,23 +19,57 @@ public/             Static files (add resume.pdf and profile photo here)
 | GET | `/api/py/health` | Health check |
 | GET | `/api/py/profile` | Full profile JSON |
 | GET | `/api/py/projects?tag=groq` | Projects, optionally filtered by tag |
-| POST | `/api/py/contact` | Contact form (validated, honeypot, rate-limited, emails via Resend) |
+| POST | `/api/py/contact` | Contact form: validated, honeypot, rate-limited, sent by email |
 
 Interactive docs: `/api/py/docs`.
+
+## Contact form email
+
+The form emails messages to `CONTACT_TO_EMAIL`, with Reply-To set to the visitor. If no sender is configured, the API returns **503** and the form shows an error, so a message is never silently lost.
+
+Configure one sender (see `.env.example`):
+
+- **Gmail SMTP (recommended):** `SMTP_USER` = your Gmail address, `SMTP_PASSWORD` = a Google **App Password** (Google Account → Security → 2-Step Verification → App passwords), not your normal password.
+- **Resend:** `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`. Used only when the SMTP variables are not set.
+
+Locally, put these in `.env.local` (gitignored). On Vercel, add them under Project → Settings → Environment Variables.
 
 ## Run locally
 
 ```bash
 npm install
-python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt   # needs python3-venv
-npm run dev    # Next on :3000 + FastAPI on :8000
+cp .env.example .env.local        # then fill in the contact variables
+```
+
+Start the API on `:8000`, using either a venv (needs `python3-venv`):
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+npm run dev                       # Next on :3000 + FastAPI on :8000
+```
+
+or Docker, if Python packaging isn't available on the host:
+
+```bash
+docker run -d --rm --name portfolio-api --env-file .env.local \
+  -p 127.0.0.1:8000:8000 -v "$PWD":/app:ro -w /app python:3.12-slim \
+  sh -c 'pip install -q -r requirements-dev.txt && uvicorn api.index:app --host 0.0.0.0 --port 8000'
+npm run next-dev
+```
+
+If ports 3000/8000 are taken, run the API on another port and point Next at it:
+
+```bash
+API_DEV_URL=http://127.0.0.1:8800 npx next dev -p 3100
 ```
 
 ## Deploy to Vercel
 
 1. Import the GitHub repo in Vercel (framework preset: Next.js). No other settings needed.
-2. Optional, for contact-form email: set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (see `.env.example`). Without them the form still succeeds but messages are only logged.
+2. Add the contact-form environment variables above.
 
 ## Editing content
 
-Change `content/profile.json`; the page and the API both read it.
+- **Text:** everything (experience, projects, skills, links, publication, education) is in `content/profile.json`; the page and the API both read it. In experience highlights, `**text**` renders bold. The current job (`"end": null`) drives the "Current" tag and the NOW badge on the portrait.
+- **Résumé:** replace `public/resume.pdf`.
+- **Photo:** replace `public/profile.png` with a 640×800 PNG that has a transparent background.
