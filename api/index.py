@@ -8,12 +8,15 @@ import json
 import logging
 import os
 import re
+import smtplib
 import time
 from collections import defaultdict, deque
+from email.message import EmailMessage
 from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field, field_validator
 
 log = logging.getLogger("portfolio")
@@ -93,11 +96,26 @@ async def contact(body: ContactIn, request: Request):
     if _rate_limited(ip):
         raise HTTPException(429, "Too many messages. Please try again later.")
 
-    api_key = os.getenv("RESEND_API_KEY")
     to_addr = os.getenv("CONTACT_TO_EMAIL")
-    if not (api_key and to_addr):
-        log.warning("Contact delivery not configured; message from %s dropped", body.email)
-        return {"ok": True, "delivered": False}
+    smtp_user, smtp_pass = os.getenv("SMTP_USER"), os.getenv("SMTP_PASSWORD")
+    api_key = os.getenv("RESEND_API_KEY")
+    not_sent = "Messaging isn't available right now. Please email me directly."
+
+    if not to_addr or not ((smtp_user and smtp_pass) or api_key):
+        # Fail loudly: never tell the visitor a message was sent when it wasn't.
+        log.error("Contact delivery not configured; message from %s not sent", body.email)
+        raise HTTPException(503, not_sent)
+
+    subject = f"Portfolio message from {body.name}"
+    text = f"From: {body.name} <{body.email}>\n\n{body.message}"
+
+    if smtp_user and smtp_pass:
+        try:
+            await run_in_threadpool(_send_smtp, smtp_user, smtp_pass, to_addr, body.email, subject, text)
+        except Exception:
+            log.exception("SMTP send failed")
+            raise HTTPException(502, not_sent)
+        return {"ok": True}
 
     async with httpx.AsyncClient(timeout=10) as client:
         r = await client.post(
@@ -107,11 +125,26 @@ async def contact(body: ContactIn, request: Request):
                 "from": os.getenv("CONTACT_FROM_EMAIL", "Portfolio <onboarding@resend.dev>"),
                 "to": [to_addr],
                 "reply_to": body.email,
-                "subject": f"Portfolio message from {body.name}",
-                "text": f"From: {body.name} <{body.email}>\n\n{body.message}",
+                "subject": subject,
+                "text": text,
             },
         )
     if r.status_code >= 300:
         log.error("Resend failed: %s %s", r.status_code, r.text[:300])
-        raise HTTPException(502, "Could not send your message. Please email me directly.")
-    return {"ok": True, "delivered": True}
+        raise HTTPException(502, not_sent)
+    return {"ok": True}
+
+
+def _send_smtp(user: str, password: str, to_addr: str, reply_to: str, subject: str, text: str) -> None:
+    """Send via SMTP (defaults to Gmail; needs a Google App Password, not the account password)."""
+    msg = EmailMessage()
+    msg["From"] = f"Portfolio <{user}>"
+    msg["To"] = to_addr
+    msg["Reply-To"] = reply_to
+    msg["Subject"] = subject
+    msg.set_content(text)
+    host = os.getenv("SMTP_HOST", "smtp.gmail.com")
+    port = int(os.getenv("SMTP_PORT", "465"))
+    with smtplib.SMTP_SSL(host, port, timeout=15) as s:
+        s.login(user, password)
+        s.send_message(msg)
