@@ -1,15 +1,22 @@
 @import "tailwindcss";
 
-/* Palette: deep navy base, blue→indigo brand, amber for highlights. */
+/* Palette: ink black base, cream text, burnt-orange accent.
+   white and slate are remapped to warm creams/taupes so every existing
+   text-white / text-slate-* / border-white/* class follows the palette. */
 @theme {
-  --color-ink-950: #060b18;
-  --color-ink-900: #0b1326;
-  --color-ink-800: #111c36;
-  --color-ink-700: #1b2950;
-  --color-accent: #60a5fa;
-  --color-brand-from: #2563eb;
-  --color-brand-to: #6366f1;
-  --color-gold: #fbbf24;
+  --color-ink-950: #0d0c0b;
+  --color-ink-900: #161412;
+  --color-ink-800: #201d1a;
+  --color-ink-700: #2c2824;
+  --color-white: #f4ecdc;
+  --color-slate-200: #ebe2d0;
+  --color-slate-300: #dcd2bf;
+  --color-slate-400: #ada394;
+  --color-slate-500: #827a6d;
+  --color-accent: #e27a3f;
+  --color-brand-from: #cc5500;
+  --color-brand-to: #a8430f;
+  --color-gold: #e3b04b;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
@@ -21,19 +28,19 @@ html {
 
 body {
   background: var(--color-ink-950);
-  color: #cbd5e1;
+  color: #dcd2bf;
 }
 
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(244 236 220 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(244 236 220 / 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #60a5fa, #818cf8 55%, #a78bfa);
+  background: linear-gradient(90deg, #f4ecdc, #f0a35e 45%, #cc5500);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
