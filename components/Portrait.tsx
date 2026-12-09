@@ -1,12 +1,27 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { profile } from "@/lib/profile";
 
 /* Dark card with an original contour-map background, a framed portrait and a
-   "NOW" badge for the current role. Greyscale by default, colour on hover. */
+   "NOW" badge for the current role. The photo is greyscale and turns to colour
+   while a mouse is over the card, or on tap for touch screens. This uses pointer
+   events rather than CSS :hover because Tailwind only applies hover styles on
+   devices that report (hover: hover), which touch screens don't. */
 export default function Portrait() {
   const now = profile.experience.find((j) => j.end === null);
+  const [hovered, setHovered] = useState(false);
+  const [tapped, setTapped] = useState(false);
+  const colour = hovered || tapped;
+
   return (
-    <div className="group relative aspect-[7/8] overflow-hidden rounded-3xl border border-white/10 bg-ink-900 shadow-2xl shadow-black/50">
+    <div
+      className="relative aspect-[7/8] cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-ink-900 shadow-2xl shadow-black/50 select-none"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setHovered(false)}
+      onPointerUp={(e) => e.pointerType !== "mouse" && setTapped((t) => !t)}
+    >
       <div className="absolute inset-0 bg-[url('/topo.svg')] bg-cover bg-center opacity-90" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,transparent_30%,var(--color-ink-900)_95%)]" />
 
@@ -16,8 +31,9 @@ export default function Portrait() {
           alt={`Portrait of ${profile.name}`}
           fill
           priority
+          draggable={false}
           sizes="(min-width: 1024px) 300px, 70vw"
-          className="origin-[50%_8%] scale-[1.22] object-cover object-top grayscale transition duration-500 group-hover:grayscale-0"
+          className={`origin-[50%_8%] scale-[1.22] object-cover object-top transition duration-500 ${colour ? "grayscale-0" : "grayscale"}`}
         />
       </div>
 
