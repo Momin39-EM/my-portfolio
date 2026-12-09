@@ -7,7 +7,7 @@ app/                 Next.js pages and global styles (palette lives in app/globa
 components/          Page sections: Hero, Portrait, Experience, Projects, Skills, Credentials, Contact
 api/index.py         FastAPI app → Vercel Python function, served at /api/py/*
 content/profile.json Single source of truth for all résumé content
-public/              resume.pdf, profile.png (background-removed portrait), topo.svg (portrait card background)
+public/              resume.pdf, portrait.png (background-removed portrait), topo.svg (portrait card background)
 ```
 
 `next.config.ts` rewrites `/api/py/*` to the local FastAPI server in development and to the Python function on Vercel.
@@ -72,4 +72,4 @@ API_DEV_URL=http://127.0.0.1:8800 npx next dev -p 3100
 
 - **Text:** everything (experience, projects, skills, links, publication, education) is in `content/profile.json`; the page and the API both read it. In experience highlights, `**text**` renders bold. The current job (`"end": null`) drives the "Current" tag and the NOW badge on the portrait.
 - **Résumé:** replace `public/resume.pdf`.
-- **Photo:** replace `public/profile.png` with a 640×800 PNG that has a transparent background.
+- **Photo:** replace `public/portrait.png` with a 4:5 PNG (e.g. 960×1200) that has a transparent background.

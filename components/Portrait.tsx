@@ -12,12 +12,12 @@ export default function Portrait() {
 
       <div className="absolute left-1/2 top-[14%] aspect-[4/5] w-[58%] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-slate-200 to-slate-400 shadow-xl shadow-black/60">
         <Image
-          src="/profile.png"
+          src="/portrait.png"
           alt={`Portrait of ${profile.name}`}
           fill
           priority
-          sizes="(min-width: 1024px) 220px, 180px"
-          className="origin-top scale-[1.15] object-cover object-top grayscale transition duration-500 group-hover:grayscale-0"
+          sizes="(min-width: 1024px) 300px, 70vw"
+          className="origin-[50%_8%] scale-[1.22] object-cover object-top grayscale transition duration-500 group-hover:grayscale-0"
         />
       </div>
 
