@@ -1,5 +1,6 @@
 import { profile } from "@/lib/profile";
 import Section from "./Section";
+import { Arrow } from "./Icons";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -102,6 +103,21 @@ export default function Experience() {
                     </span>
                   ))}
                 </div>
+                {"product" in job && job.product && (
+                  <a
+                    href={job.product.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open ${job.product.name} (opens in a new tab)`}
+                    className="group/product mt-4 flex items-center gap-4 rounded-xl border border-accent/20 bg-accent/5 px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-accent/10"
+                  >
+                    <span className="min-w-0 flex-1 truncate font-medium text-white">{job.product.name}</span>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-slate-400 transition group-hover/product:text-accent">
+                      <span className="hidden sm:inline">{new URL(job.product.url).hostname}</span>
+                      <Arrow />
+                    </span>
+                  </a>
+                )}
               </article>
             </li>
           );

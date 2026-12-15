@@ -33,7 +33,11 @@
         "Docker",
         "RBAC",
         "LLMs"
-      ]
+      ],
+      "product": {
+        "name": "iEduCampus LMS",
+        "url": "https://ieducampus.bd/"
+      }
     },
     {
       "company": "Enhancing Digital Government and Economy (EDGE) Program",
@@ -60,7 +64,11 @@
         "Nginx",
         "Docker",
         "RAG"
-      ]
+      ],
+      "product": {
+        "name": "CIRS – Cyber Incident Reporting System",
+        "url": "https://report.ncsa.gov.bd/"
+      }
     },
     {
       "company": "TechOptions",
@@ -99,7 +107,8 @@
         "Docker",
         "Microservices"
       ],
-      "url": null
+      "url": null,
+      "live": "https://report.ncsa.gov.bd/"
     },
     {
       "title": "YouTube RAG Multilingual Q&A",

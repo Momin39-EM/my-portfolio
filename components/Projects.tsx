@@ -25,16 +25,28 @@ export default function Projects() {
                     {t}
                   </span>
                 ))}
-                {p.url && (
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ml-auto inline-flex items-center gap-1 text-sm text-slate-400 transition group-hover:text-accent"
-                  >
-                    Code <Arrow />
-                  </a>
-                )}
+                <span className="ml-auto flex items-center gap-4">
+                  {"live" in p && p.live && (
+                    <a
+                      href={p.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md bg-accent/15 px-2.5 py-1 text-sm font-medium text-accent transition hover:bg-accent/25"
+                    >
+                      Live <Arrow />
+                    </a>
+                  )}
+                  {p.url && (
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-sm text-slate-400 transition group-hover:text-accent"
+                    >
+                      Code <Arrow />
+                    </a>
+                  )}
+                </span>
               </div>
             </article>
           );
