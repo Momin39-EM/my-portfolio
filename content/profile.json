@@ -32,7 +32,10 @@
         "Alembic",
         "Docker",
         "RBAC",
-        "LLMs"
+        "LLMs",
+        "Microservices",
+        "Event-Driven Architecture",
+        "RabbitMQ"
       ],
       "product": {
         "name": "iEduCampus LMS",
