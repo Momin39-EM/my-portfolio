@@ -19,13 +19,19 @@ public/              resume.pdf, portrait.png (background-removed portrait), top
 | GET | `/api/py/health` | Health check |
 | GET | `/api/py/profile` | Full profile JSON |
 | GET | `/api/py/projects?tag=groq` | Projects, optionally filtered by tag |
-| POST | `/api/py/contact` | Contact form: validated, honeypot, rate-limited, sent by email |
+| POST | `/api/py/contact` | Contact form: validated, honeypot, rate-limited, sent by email. **Only exists when `CONTACT_ENABLED=1`** |
 
-Interactive docs: `/api/py/docs`.
+Interactive docs: `/api/py/docs`, available locally only. On Vercel they are off unless `ENABLE_API_DOCS=1`.
+
+## Security
+
+- `next.config.ts` sends a Content-Security-Policy, `X-Frame-Options: DENY`, `nosniff`, a Referrer-Policy, a Permissions-Policy and (in production) HSTS, and hides `X-Powered-By`.
+- The FastAPI app adds `nosniff` and a locked-down CSP to its JSON responses.
+- The contact endpoint is off unless `CONTACT_ENABLED=1`. Its built-in rate limit is per server instance only, so add a shared limit (e.g. Vercel Firewall or Upstash) and a CAPTCHA before relying on it.
 
 ## Contact form email
 
-The form emails messages to `CONTACT_TO_EMAIL`, with Reply-To set to the visitor. If no sender is configured, the API returns **503** and the form shows an error, so a message is never silently lost.
+The form emails messages to `CONTACT_TO_EMAIL`, with Reply-To set to the visitor. Set `CONTACT_ENABLED=1` to turn the endpoint on. If no sender is configured, the API returns **503** and the form shows an error, so a message is never silently lost.
 
 Configure one sender (see `.env.example`):
 
