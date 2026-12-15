@@ -5,7 +5,8 @@ export default function Skills() {
   return (
     <Section id="skills" eyebrow="03 · Skills" title="My toolkit">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {profile.skills.map((g) => (
+        {/* Groups with "hidden": true in profile.json are not shown (e.g. Frontend, for now). */}
+        {profile.skills.filter((g) => !("hidden" in g && g.hidden)).map((g) => (
           <div key={g.group} className="card p-6">
             <h3 className="font-semibold text-white">{g.group}</h3>
             <div className="mt-4 flex flex-wrap gap-2">

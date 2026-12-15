@@ -166,11 +166,13 @@
         "C",
         "REST APIs",
         "Microservices",
-        "RBAC"
+        "RBAC",
+        "Event-Driven Architecture",
+        "RabbitMQ"
       ]
     },
     {
-      "group": "Data & Infra",
+      "group": "Database & Version-Control",
       "items": [
         "PostgreSQL",
         "MySQL",
@@ -210,16 +212,32 @@
         "spaCy",
         "Tokenization",
         "Lemmatization",
-        "fastText"
+        "fastText",
+        "Word Embedding",
+        "Transformer",
+        "BERT",
+        "LoRA",
+        "QLoRA"
       ]
     },
     {
       "group": "Frontend",
+      "hidden": true,
       "items": [
         "Next.js",
         "React",
         "TypeScript",
         "Tailwind CSS"
+      ]
+    },
+    {
+      "group": "Hardware & IoT",
+      "items": [
+        "Arduino (Uno)",
+        "ESP32",
+        "ESP8266",
+        "R307 Fingerprint Sensor",
+        "FSCT6B Controller"
       ]
     }
   ],
