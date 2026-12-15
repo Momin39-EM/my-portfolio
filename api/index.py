@@ -24,10 +24,23 @@ log = logging.getLogger("portfolio")
 PROFILE_PATH = Path(__file__).resolve().parent.parent / "content" / "profile.json"
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
+def _flag(name: str) -> bool:
+    return os.getenv(name, "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+# Interactive docs are for local development only. Vercel sets VERCEL_ENV on
+# every deployment, so docs are off there unless ENABLE_API_DOCS is set.
+DOCS_ENABLED = os.getenv("VERCEL_ENV") is None or _flag("ENABLE_API_DOCS")
+
+# The contact form is hidden on the site for now, so the endpoint is off unless
+# CONTACT_ENABLED is set. Otherwise it would still accept scripted submissions.
+CONTACT_ENABLED = _flag("CONTACT_ENABLED")
+
 app = FastAPI(
     title="Portfolio API",
-    docs_url="/api/py/docs",
-    openapi_url="/api/py/openapi.json",
+    docs_url="/api/py/docs" if DOCS_ENABLED else None,
+    redoc_url=None,
+    openapi_url="/api/py/openapi.json" if DOCS_ENABLED else None,
 )
 
 
@@ -87,7 +100,6 @@ def _rate_limited(ip: str) -> bool:
     return False
 
 
-@app.post("/api/py/contact")
 async def contact(body: ContactIn, request: Request):
     if body.website:
         return {"ok": True}  # silently drop bots
@@ -148,3 +160,8 @@ def _send_smtp(user: str, password: str, to_addr: str, reply_to: str, subject: s
     with smtplib.SMTP_SSL(host, port, timeout=15) as s:
         s.login(user, password)
         s.send_message(msg)
+
+
+# Only expose the endpoint when the contact form is switched on.
+if CONTACT_ENABLED:
+    app.post("/api/py/contact")(contact)
