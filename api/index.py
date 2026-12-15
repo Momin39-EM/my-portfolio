@@ -44,6 +44,17 @@ app = FastAPI(
 )
 
 
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    if not request.url.path.startswith("/api/py/docs"):
+        # JSON responses never need to be framed or run scripts.
+        response.headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+    return response
+
+
 def load_profile() -> dict:
     with PROFILE_PATH.open(encoding="utf-8") as f:
         return json.load(f)
