@@ -41,7 +41,7 @@ export default function Portrait() {
         <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-full border border-white/10 bg-ink-950/80 py-1.5 pl-1.5 pr-4 backdrop-blur">
           <span className="rounded-full bg-accent px-3 py-1 font-mono text-xs font-semibold text-ink-950">NOW</span>
           <span className="truncate text-xs text-slate-200 sm:text-sm">
-            {now.role.replace("Machine Learning", "ML")} · {now.company}
+            {now.role.replace(/Machine Learning( \(ML\))?/, "ML")} · {now.company}
           </span>
         </div>
       )}

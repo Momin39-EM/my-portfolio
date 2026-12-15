@@ -16,15 +16,14 @@
       "logo": "TO",
       "location": "Dhaka",
       "type": "Full-time",
-      "role": "Junior Machine Learning Engineer",
+      "role": "Junior Machine Learning (ML) Engineer",
       "start": "2026-07",
       "end": null,
-      "summary": "Owning the Training Management System (TMS) service inside a microservices LMS platform, and building AI tooling for content verification.",
       "highlights": [
-        "Own **end-to-end development of the TMS service**: training plans, budgets, approvals and closure workflows for an LMS platform.",
-        "Built an **AI-powered fact-checking tool** that flags false claims and detects **AI-generated imagery**.",
-        "Implemented **role-based access control (RBAC)** across services and resolved critical **database migration failures**.",
-        "Optimized **authentication and inter-service communication** across the distributed system, plus schema design, filtering and business logic."
+        "Building scalable backend services for an **LMS platform**, owning the **full development of the Training Management System (TMS) service**.",
+        "Built an **AI-powered fact-checking tool** that identifies false claims and **AI-generated imagery**.",
+        "Implemented **RBAC** and resolved critical **database migration issues**; optimized **authentication and inter-service communication** across a distributed microservices system.",
+        "Contributed to the development of backend services, including schema design, database architecture, authentication mechanisms, filtering, and business logic implementation."
       ],
       "stack": [
         "Python",
@@ -39,18 +38,18 @@
     {
       "company": "Enhancing Digital Government and Economy (EDGE) Program",
       "logo": "ED",
-      "note": "World Bank-funded",
+      "note": "World Bank-Funded",
       "location": "Dhaka",
       "type": "Full-time",
       "role": "Programmer",
       "start": "2025-11",
       "end": "2026-06",
-      "summary": "Core backend engineer on CIRS, the National Cyber Security Agency's national cyber-incident reporting platform, from build through production launch.",
       "highlights": [
-        "Cut request error rates under concurrent load from **13.5% to under 1.7%** by removing a three-deep synchronous auth dependency, fixing blocking DB calls on async paths and right-sizing connection pools.",
-        "Owned the core services and shipped the **full report lifecycle**: creation, automated officer assignment, resolution, rejection, feedback and **cross-agency escalation**.",
-        "Built a **bilingual (Bangla–English) RAG chatbot** with hybrid retrieval, cross-encoder reranking and citation-preserving answers.",
-        "Hardened the platform for launch: scaled auth behind **Nginx** with failover and rate limiting, and right-sized **PostgreSQL, Redis** and container resources for **1,200+ users**."
+        "Worked on backend services for the **Cyber Incident Reporting System (CIRS)**, a national cyber incident-reporting platform for the **National Cyber Security Agency (NCSA)**.",
+        "Developed **bilingual (Bangla–English) RAG chatbot** using hybrid retrieval, cross-encoder reranking, and citation-preserving Markdown responses.",
+        "Owned the platform’s core services, implemented the **full report lifecycle** from report creation to automated officer assignment, resolution, rejection, feedback, and cross-agency escalation.",
+        "Resolved production stability failure under concurrent load, reducing request error rates from **13.5% to under 1.7%** by eliminating a three-deep synchronous authentication dependency, correcting blocking database calls on async request paths, and right-sizing connection pools.",
+        "Prepared the platform for **production launch** by scaling authentication services behind nginx, tuning upstream failover and rate limiting, and right-sizing PostgreSQL, Redis, and per-container resource limits."
       ],
       "stack": [
         "Python",
@@ -68,13 +67,12 @@
       "logo": "TO",
       "location": "Dhaka",
       "type": "Traineeship",
-      "role": "Machine Learning Engineer Trainee",
+      "role": "Machine Learning (ML) Engineer Trainee",
       "start": "2025-10",
       "end": "2025-11",
-      "summary": "Backend and requirements work on client projects in a microservices architecture.",
       "highlights": [
-        "Developed **scalable REST APIs** with Python, FastAPI and PostgreSQL in a microservices architecture.",
-        "Worked with clients and cross-functional teams on **requirements, SRS documents and system architecture** specifications."
+        "Developed scalable APIs with **Python, FastAPI and PostgreSQL** in a microservices architecture.",
+        "Worked with cross-functional teams and clients to gather **requirements, SRS documentation and system architecture specifications**."
       ],
       "stack": [
         "Python",

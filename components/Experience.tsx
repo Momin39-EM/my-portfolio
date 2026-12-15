@@ -47,7 +47,7 @@ export default function Experience() {
               {/* Date rail */}
               <div className="md:pt-6 md:text-right">
                 <p className="font-mono text-sm text-slate-300">
-                  {fmt(job.start)} – {job.end ? fmt(job.end) : "Present"}
+                  {fmt(job.start)} – {job.end ? fmt(job.end) : <span className="font-semibold text-accent">Present</span>}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
                   {duration(job.start, job.end)} · {job.type}
@@ -82,9 +82,7 @@ export default function Experience() {
                   </div>
                 </header>
 
-                <p className="mt-5 leading-relaxed text-slate-300">{job.summary}</p>
-
-                <ul className="mt-4 space-y-2.5 text-slate-400">
+                <ul className="mt-5 space-y-2.5 text-slate-400">
                   {job.highlights.map((h) => (
                     <li key={h} className="flex gap-3">
                       <svg viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-accent" fill="currentColor" aria-hidden>

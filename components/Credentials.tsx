@@ -27,7 +27,15 @@ export default function Credentials() {
         <ul className="space-y-4 lg:col-span-2">
           {profile.education.map((e) => (
             <li key={e.school} className="card p-5">
-              <p className="font-mono text-xs text-slate-500">{e.period}</p>
+              <p className="font-mono text-xs text-slate-500">
+                {e.period.split(/(Present)/).map((part, i) =>
+                  part === "Present" ? (
+                    <span key={i} className="font-semibold text-accent">Present</span>
+                  ) : (
+                    part
+                  ),
+                )}
+              </p>
               <h3 className="mt-1 font-semibold text-white">{e.school}</h3>
               <p className="text-sm text-slate-400">
                 {e.degree}
