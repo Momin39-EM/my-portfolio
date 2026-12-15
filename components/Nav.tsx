@@ -5,7 +5,7 @@ const links = [
   ["Projects", "#projects"],
   ["Skills", "#skills"],
   ["Research", "#research"],
-  ["Contact", "#contact"],
+  // ["Contact", "#contact"], // hidden with the Contact section
 ];
 
 export default function Nav() {
@@ -27,7 +27,7 @@ export default function Nav() {
           ))}
         </ul>
         <a
-          href="#contact"
+          href={`mailto:${profile.email}`}
           className="rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent transition hover:bg-accent/10"
         >
           Hire me
