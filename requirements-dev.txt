@@ -1,2 +1,2 @@
 -r requirements.txt
-uvicorn[standard]==0.34.2
+uvicorn[standard]==0.57.0
