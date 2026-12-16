@@ -19,7 +19,7 @@ export default function Hero() {
         <div className="order-2 lg:order-1">
         <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/5 px-3 py-1 text-xs text-accent">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
-          Open to ML & backend engineering roles
+          Open to AI, ML & backend engineering roles
         </div>
 
         <h1 className="mt-6 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-6xl">
