@@ -5,6 +5,7 @@ const links = [
   ["Projects", "#projects"],
   ["Skills", "#skills"],
   ["Research", "#research"],
+  ["Leadership", "#leadership"],
   // ["Contact", "#contact"], // hidden with the Contact section
 ];
 
