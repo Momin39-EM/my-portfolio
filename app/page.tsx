@@ -4,6 +4,7 @@ import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Credentials from "@/components/Credentials";
+import Attachment from "@/components/Attachment";
 import Activities from "@/components/Activities";
 // Contact section hidden for now; restore this import and <Contact /> below to bring it back.
 // import Contact from "@/components/Contact";
@@ -19,6 +20,7 @@ export default function Home() {
         <Projects />
         <Skills />
         <Credentials />
+        <Attachment />
         <Activities />
         {/* <Contact /> */}
       </main>
