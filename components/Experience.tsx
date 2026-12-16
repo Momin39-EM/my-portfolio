@@ -1,6 +1,7 @@
 import { profile } from "@/lib/profile";
 import Section from "./Section";
 import { Arrow } from "./Icons";
+import Rich from "./Rich";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -18,23 +19,6 @@ function duration(start: string, end: string | null) {
   const y = Math.floor(total / 12);
   const m = total % 12;
   return [y && `${y} yr${y > 1 ? "s" : ""}`, m && `${m} mo${m > 1 ? "s" : ""}`].filter(Boolean).join(" ");
-}
-
-// Renders **bold** markers from profile.json as emphasized text.
-function Rich({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-        part.startsWith("**") ? (
-          <strong key={i} className="font-semibold text-white">
-            {part.slice(2, -2)}
-          </strong>
-        ) : (
-          part
-        ),
-      )}
-    </>
-  );
 }
 
 export default function Experience() {
